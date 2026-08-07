@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "362966988288",
+    "project_id": "daysscaleguard",
+    "storage_bucket": "daysscaleguard.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:362966988288:android:8446c9687668834bdc8ae5",
+        "android_client_info": {
+          "package_name": "com.scaleguard.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFpNmohBt7WFQIfOl0D81lYaSultmJejE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
