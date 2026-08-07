@@ -44,4 +44,14 @@ class YemeksepetiNotificationMatcherTest {
         )
         assertTrue(result)
     }
+
+    @Test
+    fun `matches an all-caps Turkish title using dotted and dotless I correctly`() {
+        val result = YemeksepetiNotificationMatcher.isYemeksepetiOrderNotification(
+            packageName = "com.yemeksepeti.android",
+            title = "SİPARİŞİNİZ ALINDI",
+            text = null
+        )
+        assertTrue(result)
+    }
 }
