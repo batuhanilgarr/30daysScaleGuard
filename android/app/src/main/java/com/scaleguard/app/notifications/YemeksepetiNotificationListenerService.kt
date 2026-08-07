@@ -5,6 +5,7 @@ import android.service.notification.StatusBarNotification
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.scaleguard.app.auth.AuthGateway
 import com.scaleguard.app.firestore.RawEventWriter
 
 class YemeksepetiNotificationListenerService : NotificationListenerService() {
@@ -30,15 +31,12 @@ class YemeksepetiNotificationListenerService : NotificationListenerService() {
     }
 
     private fun recordEventWhenAuthenticated(rawText: String, detectedAt: Long) {
-        val auth = FirebaseAuth.getInstance()
-        if (auth.currentUser != null) {
-            writer.recordYemeksepetiEvent(rawText, detectedAt)
-            return
-        }
-        auth.signInAnonymously()
-            .addOnSuccessListener { writer.recordYemeksepetiEvent(rawText, detectedAt) }
-            .addOnFailureListener { e ->
+        AuthGateway.ensureSignedIn(
+            auth = FirebaseAuth.getInstance(),
+            onSuccess = { writer.recordYemeksepetiEvent(rawText, detectedAt) },
+            onFailure = { e ->
                 Log.e(TAG, "Could not authenticate to record Yemeksepeti event, dropping it", e)
             }
+        )
     }
 }
