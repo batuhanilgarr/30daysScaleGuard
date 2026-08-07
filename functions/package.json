@@ -5,7 +5,7 @@
   "scripts": {
     "build": "tsc",
     "test": "jest",
-    "test:emulator": "firebase emulators:exec --only firestore \"jest\""
+    "test:emulator": "firebase emulators:exec --only firestore \"jest --runInBand\""
   },
   "dependencies": {
     "firebase-admin": "^12.1.0",
