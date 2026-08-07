@@ -5,17 +5,21 @@ export async function checkAndLockIfMissing(
   db: Firestore,
   dateStr: string
 ): Promise<void> {
-  const logDoc = await db.doc(`dailyLogs/${dateStr}`).get();
-  if (logDoc.exists) {
-    return;
-  }
+  const logRef = db.doc(`dailyLogs/${dateStr}`);
   const stateRef = db.doc("state/current");
-  const existing = await stateRef.get();
-  const streak = existing.exists ? (existing.data() as CurrentState).streak : 0;
-  await stateRef.set(
-    { locked: true, streak, lastUpdated: Date.now() },
-    { merge: true }
-  );
+  await db.runTransaction(async (tx) => {
+    const logDoc = await tx.get(logRef);
+    if (logDoc.exists) {
+      return;
+    }
+    const existing = await tx.get(stateRef);
+    const streak = existing.exists ? (existing.data() as CurrentState).streak : 0;
+    tx.set(
+      stateRef,
+      { locked: true, streak, lastUpdated: Date.now() },
+      { merge: true }
+    );
+  });
 }
 
 export async function clearLockOnWeightLog(db: Firestore): Promise<void> {
