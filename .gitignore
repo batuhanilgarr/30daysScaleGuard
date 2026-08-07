@@ -3,6 +3,7 @@ functions/lib/
 .DS_Store
 *-debug.log
 android/.gradle/
+android/build/
 android/app/build/
 android/local.properties
 android/.idea/
