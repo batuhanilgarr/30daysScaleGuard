@@ -26,17 +26,18 @@ export async function clearLockOnWeightLog(
   db: Firestore,
   dateStr: string
 ): Promise<void> {
-  const violationsSnap = await db
-    .collection("violations")
-    .where("date", "==", dateStr)
-    .where("dismissed", "==", false)
-    .limit(1)
-    .get();
-
-  if (!violationsSnap.empty) {
-    return; // an undismissed violation today takes precedence; leave locked
-  }
-
   const stateRef = db.doc("state/current");
-  await stateRef.set({ locked: false, lastUpdated: Date.now() }, { merge: true });
+  await db.runTransaction(async (tx) => {
+    const violationsSnap = await tx.get(
+      db
+        .collection("violations")
+        .where("date", "==", dateStr)
+        .where("dismissed", "==", false)
+        .limit(1)
+    );
+    if (!violationsSnap.empty) {
+      return; // an undismissed violation today takes precedence; leave locked
+    }
+    tx.set(stateRef, { locked: false, lastUpdated: Date.now() }, { merge: true });
+  });
 }

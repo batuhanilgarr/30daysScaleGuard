@@ -21,6 +21,9 @@ export const checkEveningDeadline = onSchedule(
 export const onWeightLogged = onDocumentWritten(
   "dailyLogs/{date}",
   async (event) => {
+    if (!event.data?.after?.exists) {
+      return;
+    }
     await clearLockOnWeightLog(db, event.params.date);
   }
 );
@@ -34,6 +37,6 @@ export const onYemeksepetiEvent = onDocumentCreated(
       return;
     }
     const dateStr = getTodayDateString(new Date());
-    await applyYemeksepetiPenalty(db, dateStr);
+    await applyYemeksepetiPenalty(db, dateStr, event.params.eventId);
   }
 );
