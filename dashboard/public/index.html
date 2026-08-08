@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ScaleGuard Dashboard</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div id="login-screen">
+  <form class="login-card" id="login-form">
+    <h1>SCALEGUARD</h1>
+    <p class="sub">Kontrol paneline erişmek için giriş yap</p>
+    <div class="field">
+      <label for="login-email">E-posta</label>
+      <input type="email" id="login-email" autocomplete="username" required />
+    </div>
+    <div class="field">
+      <label for="login-password">Şifre</label>
+      <input type="password" id="login-password" autocomplete="current-password" required />
+    </div>
+    <button type="submit" class="primary">Giriş yap</button>
+    <div id="login-error"></div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <div class="app-header">
+    <h1>ScaleGuard</h1>
+    <button class="link" id="logout-btn">Çıkış yap</button>
+  </div>
+
+  <div class="status-bar" id="status-bar" data-state="unlocked">
+    <div class="status-dot"></div>
+    <div class="status-label" id="status-label">Durum yükleniyor…</div>
+    <div class="status-meta">
+      <span>Gün <strong id="status-day">–</strong></span>
+      <span>Streak: <strong id="status-streak">–</strong> gün</span>
+      <span>Bugün kilo: <strong id="status-today-logged">–</strong></span>
+    </div>
+  </div>
+
+  <div class="panel panel-hero">
+    <h2>Bugünün Planı</h2>
+    <div id="diet-today-card">
+      <div class="empty-state">Diyet planı henüz eklenmedi</div>
+    </div>
+  </div>
+  <div id="diet-history-container"></div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>Kilo Trendi (30 Gün)</h2>
+      <div class="chart-wrap">
+        <canvas id="weight-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Risk Paneli</h2>
+      <div id="risk-panel">
+        <div class="empty-state">Tahlil kaydı yok</div>
+      </div>
+      <form class="lab-form" id="lab-form">
+        <div class="field">
+          <label for="lab-trigliserid">Trigliserid</label>
+          <input type="number" step="0.1" id="lab-trigliserid" />
+        </div>
+        <div class="field">
+          <label for="lab-hdl">HDL</label>
+          <input type="number" step="0.1" id="lab-hdl" />
+        </div>
+        <div class="field">
+          <label for="lab-uric">Ürik asit</label>
+          <input type="number" step="0.1" id="lab-uric" />
+        </div>
+        <button type="submit" class="primary" style="width:auto; padding:10px 16px;">Kaydet</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="grid two-col">
+    <div class="panel">
+      <h2>Aktivite (Bugün)</h2>
+      <div class="stat-tiles" id="activity-tiles">
+        <div class="empty-state">Veri yok</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>İhlal &amp; Streak Geçmişi</h2>
+      <div id="violations-container">
+        <div class="empty-state">Kayıt yok</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Hunger Buster Log (30 Gün)</h2>
+    <div class="day-grid" id="hunger-buster-grid"></div>
+    <div class="legend-row">
+      <span><span class="swatch" style="background: var(--series-3)"></span>Alındı</span>
+      <span><span class="swatch" style="background: var(--grid-line)"></span>Alınmadı / veri yok</span>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

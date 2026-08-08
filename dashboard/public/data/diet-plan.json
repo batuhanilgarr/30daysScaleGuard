@@ -1,0 +1,393 @@
+{
+  "notes": [
+    "Öncelik sırası (tahlile göre, kanıta dayalı): 1) şeker/rafine karbonhidrat fazlasını kes (Trigliserid 275, ref 0-150) 2) Akdeniz tipi beslenmeye geç — zeytinyağı, sebze, tam tahıl, baklagil (HDL 31, ref 40-80) 3) pürin ve işlenmiş eti sınırla, bol su iç (Ürik asit 9.2, ref 3.4-7).",
+    "Hunger Buster (Glukomannan + Garsinya) mutlaka bol suyla alınmalı ve yattıktan hemen sonra alınmamalı — glukomannan suyu emip şişer, az suyla veya yatar pozisyonda yemek borusunda tıkanma riski var. Akşam yemeğinden ~1 saat önce, ayakta/oturur pozisyonda, en az 300-400 ml suyla al.",
+    "Bu tıbbi tavsiye değildir — Trigliserid/HDL/Ürik asit değerlerin referans dışı olduğu için bir hekim veya diyetisyene görünmen faydalı olur, özellikle 30 gün sonunda tahlil tekrarında."
+  ],
+  "days": [
+    {
+      "day": 1,
+      "focus": "Şekeri ve beyaz unu kes",
+      "why": "Rafine karbonhidrat ve şeker fazlası, trigliserid ve ürik asit için en güçlü kanıtlı tetikleyici (StatPearls, NIH).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade (şekersiz) yoğurt — hazır granola yerine şeker eklenmemiş / az şekerli olanı seç, üzerine bal/reçel ekleme",
+        "Akşam: evde ne varsa yenir, ekmek en fazla 2 dilim — bu hafta tek kural: şekerli içecek yok (kola, meyve suyu, hazır içecek), tatlı/pasta yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, ayakta/oturur pozisyonda 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 2,
+      "focus": "Şekeri ve beyaz unu kes",
+      "why": "Rafine karbonhidrat ve şeker fazlası, trigliserid ve ürik asit için en güçlü kanıtlı tetikleyici (StatPearls, NIH).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade (şekersiz) yoğurt — hazır granola yerine şeker eklenmemiş / az şekerli olanı seç, üzerine bal/reçel ekleme",
+        "Akşam: evde ne varsa yenir, ekmek en fazla 2 dilim — bu hafta tek kural: şekerli içecek yok (kola, meyve suyu, hazır içecek), tatlı/pasta yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, ayakta/oturur pozisyonda 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 3,
+      "focus": "Şekeri ve beyaz unu kes",
+      "why": "Rafine karbonhidrat ve şeker fazlası, trigliserid ve ürik asit için en güçlü kanıtlı tetikleyici (StatPearls, NIH).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade (şekersiz) yoğurt — hazır granola yerine şeker eklenmemiş / az şekerli olanı seç, üzerine bal/reçel ekleme",
+        "Akşam: evde ne varsa yenir, ekmek en fazla 2 dilim — bu hafta tek kural: şekerli içecek yok (kola, meyve suyu, hazır içecek), tatlı/pasta yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, ayakta/oturur pozisyonda 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 4,
+      "focus": "Şekeri ve beyaz unu kes",
+      "why": "Rafine karbonhidrat ve şeker fazlası, trigliserid ve ürik asit için en güçlü kanıtlı tetikleyici (StatPearls, NIH).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade (şekersiz) yoğurt — hazır granola yerine şeker eklenmemiş / az şekerli olanı seç, üzerine bal/reçel ekleme",
+        "Akşam: evde ne varsa yenir, ekmek en fazla 2 dilim — bu hafta tek kural: şekerli içecek yok (kola, meyve suyu, hazır içecek), tatlı/pasta yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, ayakta/oturur pozisyonda 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 5,
+      "focus": "Şekeri ve beyaz unu kes",
+      "why": "Rafine karbonhidrat ve şeker fazlası, trigliserid ve ürik asit için en güçlü kanıtlı tetikleyici (StatPearls, NIH).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade (şekersiz) yoğurt — hazır granola yerine şeker eklenmemiş / az şekerli olanı seç, üzerine bal/reçel ekleme",
+        "Akşam: evde ne varsa yenir, ekmek en fazla 2 dilim — bu hafta tek kural: şekerli içecek yok (kola, meyve suyu, hazır içecek), tatlı/pasta yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, ayakta/oturur pozisyonda 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 6,
+      "focus": "Şekeri ve beyaz unu kes",
+      "why": "Rafine karbonhidrat ve şeker fazlası, trigliserid ve ürik asit için en güçlü kanıtlı tetikleyici (StatPearls, NIH).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade (şekersiz) yoğurt — hazır granola yerine şeker eklenmemiş / az şekerli olanı seç, üzerine bal/reçel ekleme",
+        "Akşam: evde ne varsa yenir, ekmek en fazla 2 dilim — bu hafta tek kural: şekerli içecek yok (kola, meyve suyu, hazır içecek), tatlı/pasta yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, ayakta/oturur pozisyonda 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 7,
+      "focus": "Şekeri ve beyaz unu kes",
+      "why": "Rafine karbonhidrat ve şeker fazlası, trigliserid ve ürik asit için en güçlü kanıtlı tetikleyici (StatPearls, NIH).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade (şekersiz) yoğurt — hazır granola yerine şeker eklenmemiş / az şekerli olanı seç, üzerine bal/reçel ekleme",
+        "Akşam: evde ne varsa yenir, ekmek en fazla 2 dilim — bu hafta tek kural: şekerli içecek yok (kola, meyve suyu, hazır içecek), tatlı/pasta yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, ayakta/oturur pozisyonda 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 8,
+      "focus": "Akşamı Akdeniz düzenine çevir",
+      "why": "Akdeniz diyeti, trigliserid düşürmede en tutarlı kanıta sahip diyet deseni (NIH/PMC). Zeytinyağı + sebze + tam tahıl temel alınır.",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: tabağın yarısı sebze/salata (zeytinyağlı), ekmek varsa tam tahıl ve 1 dilim, yağda kızartma yerine fırın/ızgara",
+        "Haftada 2-3 gün: nohut/mercimek/fasulye gibi baklagil akşam yemeğine dahil edilsin (lif + protein, kan şekeri dalgalanmasını azaltır)",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 9,
+      "focus": "Akşamı Akdeniz düzenine çevir",
+      "why": "Akdeniz diyeti, trigliserid düşürmede en tutarlı kanıta sahip diyet deseni (NIH/PMC). Zeytinyağı + sebze + tam tahıl temel alınır.",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: tabağın yarısı sebze/salata (zeytinyağlı), ekmek varsa tam tahıl ve 1 dilim, yağda kızartma yerine fırın/ızgara",
+        "Haftada 2-3 gün: nohut/mercimek/fasulye gibi baklagil akşam yemeğine dahil edilsin (lif + protein, kan şekeri dalgalanmasını azaltır)",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 10,
+      "focus": "Akşamı Akdeniz düzenine çevir",
+      "why": "Akdeniz diyeti, trigliserid düşürmede en tutarlı kanıta sahip diyet deseni (NIH/PMC). Zeytinyağı + sebze + tam tahıl temel alınır.",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: tabağın yarısı sebze/salata (zeytinyağlı), ekmek varsa tam tahıl ve 1 dilim, yağda kızartma yerine fırın/ızgara",
+        "Haftada 2-3 gün: nohut/mercimek/fasulye gibi baklagil akşam yemeğine dahil edilsin (lif + protein, kan şekeri dalgalanmasını azaltır)",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 11,
+      "focus": "Akşamı Akdeniz düzenine çevir",
+      "why": "Akdeniz diyeti, trigliserid düşürmede en tutarlı kanıta sahip diyet deseni (NIH/PMC). Zeytinyağı + sebze + tam tahıl temel alınır.",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: tabağın yarısı sebze/salata (zeytinyağlı), ekmek varsa tam tahıl ve 1 dilim, yağda kızartma yerine fırın/ızgara",
+        "Haftada 2-3 gün: nohut/mercimek/fasulye gibi baklagil akşam yemeğine dahil edilsin (lif + protein, kan şekeri dalgalanmasını azaltır)",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 12,
+      "focus": "Akşamı Akdeniz düzenine çevir",
+      "why": "Akdeniz diyeti, trigliserid düşürmede en tutarlı kanıta sahip diyet deseni (NIH/PMC). Zeytinyağı + sebze + tam tahıl temel alınır.",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: tabağın yarısı sebze/salata (zeytinyağlı), ekmek varsa tam tahıl ve 1 dilim, yağda kızartma yerine fırın/ızgara",
+        "Haftada 2-3 gün: nohut/mercimek/fasulye gibi baklagil akşam yemeğine dahil edilsin (lif + protein, kan şekeri dalgalanmasını azaltır)",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 13,
+      "focus": "Akşamı Akdeniz düzenine çevir",
+      "why": "Akdeniz diyeti, trigliserid düşürmede en tutarlı kanıta sahip diyet deseni (NIH/PMC). Zeytinyağı + sebze + tam tahıl temel alınır.",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: tabağın yarısı sebze/salata (zeytinyağlı), ekmek varsa tam tahıl ve 1 dilim, yağda kızartma yerine fırın/ızgara",
+        "Haftada 2-3 gün: nohut/mercimek/fasulye gibi baklagil akşam yemeğine dahil edilsin (lif + protein, kan şekeri dalgalanmasını azaltır)",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 14,
+      "focus": "Akşamı Akdeniz düzenine çevir",
+      "why": "Akdeniz diyeti, trigliserid düşürmede en tutarlı kanıta sahip diyet deseni (NIH/PMC). Zeytinyağı + sebze + tam tahıl temel alınır.",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: tabağın yarısı sebze/salata (zeytinyağlı), ekmek varsa tam tahıl ve 1 dilim, yağda kızartma yerine fırın/ızgara",
+        "Haftada 2-3 gün: nohut/mercimek/fasulye gibi baklagil akşam yemeğine dahil edilsin (lif + protein, kan şekeri dalgalanmasını azaltır)",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5 litre"
+      ]
+    },
+    {
+      "day": 15,
+      "focus": "Pürin ve işlenmiş eti sınırla",
+      "why": "Yüksek pürinli et/deniz ürünü ve işlenmiş et, ürik asidi doğrudan yükseltir; az yağlı süt ürünleri koruyucu etki gösteriyor (Mayo Clinic, Cleveland Clinic, National Kidney Foundation).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt (az yağlı süt ürünü ürik asit için koruyucu)",
+        "Akşam: önce sebze — kırmızı et/tavuk/balık toplamda günde 120–170 g ile sınırla (avuç içi kadar); sakatat (ciğer, böbrek), sucuk/salam/sosis, hamsi/sardalya/kabuklu deniz ürünü YOK; yumurta haftada en fazla 2",
+        "Alkol (özellikle bira) yok — hem trigliserid hem ürik asit için en zararlı içeceklerden",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5–3 litre"
+      ]
+    },
+    {
+      "day": 16,
+      "focus": "Pürin ve işlenmiş eti sınırla",
+      "why": "Yüksek pürinli et/deniz ürünü ve işlenmiş et, ürik asidi doğrudan yükseltir; az yağlı süt ürünleri koruyucu etki gösteriyor (Mayo Clinic, Cleveland Clinic, National Kidney Foundation).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt (az yağlı süt ürünü ürik asit için koruyucu)",
+        "Akşam: önce sebze — kırmızı et/tavuk/balık toplamda günde 120–170 g ile sınırla (avuç içi kadar); sakatat (ciğer, böbrek), sucuk/salam/sosis, hamsi/sardalya/kabuklu deniz ürünü YOK; yumurta haftada en fazla 2",
+        "Alkol (özellikle bira) yok — hem trigliserid hem ürik asit için en zararlı içeceklerden",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5–3 litre"
+      ]
+    },
+    {
+      "day": 17,
+      "focus": "Pürin ve işlenmiş eti sınırla",
+      "why": "Yüksek pürinli et/deniz ürünü ve işlenmiş et, ürik asidi doğrudan yükseltir; az yağlı süt ürünleri koruyucu etki gösteriyor (Mayo Clinic, Cleveland Clinic, National Kidney Foundation).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt (az yağlı süt ürünü ürik asit için koruyucu)",
+        "Akşam: önce sebze — kırmızı et/tavuk/balık toplamda günde 120–170 g ile sınırla (avuç içi kadar); sakatat (ciğer, böbrek), sucuk/salam/sosis, hamsi/sardalya/kabuklu deniz ürünü YOK; yumurta haftada en fazla 2",
+        "Alkol (özellikle bira) yok — hem trigliserid hem ürik asit için en zararlı içeceklerden",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5–3 litre"
+      ]
+    },
+    {
+      "day": 18,
+      "focus": "Pürin ve işlenmiş eti sınırla",
+      "why": "Yüksek pürinli et/deniz ürünü ve işlenmiş et, ürik asidi doğrudan yükseltir; az yağlı süt ürünleri koruyucu etki gösteriyor (Mayo Clinic, Cleveland Clinic, National Kidney Foundation).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt (az yağlı süt ürünü ürik asit için koruyucu)",
+        "Akşam: önce sebze — kırmızı et/tavuk/balık toplamda günde 120–170 g ile sınırla (avuç içi kadar); sakatat (ciğer, böbrek), sucuk/salam/sosis, hamsi/sardalya/kabuklu deniz ürünü YOK; yumurta haftada en fazla 2",
+        "Alkol (özellikle bira) yok — hem trigliserid hem ürik asit için en zararlı içeceklerden",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5–3 litre"
+      ]
+    },
+    {
+      "day": 19,
+      "focus": "Pürin ve işlenmiş eti sınırla",
+      "why": "Yüksek pürinli et/deniz ürünü ve işlenmiş et, ürik asidi doğrudan yükseltir; az yağlı süt ürünleri koruyucu etki gösteriyor (Mayo Clinic, Cleveland Clinic, National Kidney Foundation).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt (az yağlı süt ürünü ürik asit için koruyucu)",
+        "Akşam: önce sebze — kırmızı et/tavuk/balık toplamda günde 120–170 g ile sınırla (avuç içi kadar); sakatat (ciğer, böbrek), sucuk/salam/sosis, hamsi/sardalya/kabuklu deniz ürünü YOK; yumurta haftada en fazla 2",
+        "Alkol (özellikle bira) yok — hem trigliserid hem ürik asit için en zararlı içeceklerden",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5–3 litre"
+      ]
+    },
+    {
+      "day": 20,
+      "focus": "Pürin ve işlenmiş eti sınırla",
+      "why": "Yüksek pürinli et/deniz ürünü ve işlenmiş et, ürik asidi doğrudan yükseltir; az yağlı süt ürünleri koruyucu etki gösteriyor (Mayo Clinic, Cleveland Clinic, National Kidney Foundation).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt (az yağlı süt ürünü ürik asit için koruyucu)",
+        "Akşam: önce sebze — kırmızı et/tavuk/balık toplamda günde 120–170 g ile sınırla (avuç içi kadar); sakatat (ciğer, böbrek), sucuk/salam/sosis, hamsi/sardalya/kabuklu deniz ürünü YOK; yumurta haftada en fazla 2",
+        "Alkol (özellikle bira) yok — hem trigliserid hem ürik asit için en zararlı içeceklerden",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5–3 litre"
+      ]
+    },
+    {
+      "day": 21,
+      "focus": "Pürin ve işlenmiş eti sınırla",
+      "why": "Yüksek pürinli et/deniz ürünü ve işlenmiş et, ürik asidi doğrudan yükseltir; az yağlı süt ürünleri koruyucu etki gösteriyor (Mayo Clinic, Cleveland Clinic, National Kidney Foundation).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt (az yağlı süt ürünü ürik asit için koruyucu)",
+        "Akşam: önce sebze — kırmızı et/tavuk/balık toplamda günde 120–170 g ile sınırla (avuç içi kadar); sakatat (ciğer, böbrek), sucuk/salam/sosis, hamsi/sardalya/kabuklu deniz ürünü YOK; yumurta haftada en fazla 2",
+        "Alkol (özellikle bira) yok — hem trigliserid hem ürik asit için en zararlı içeceklerden",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 2.5–3 litre"
+      ]
+    },
+    {
+      "day": 22,
+      "focus": "Pekiştirme + hareket",
+      "why": "Kilo kaybı ve egzersiz, HDL'yi yükselten ve trigliseridi düşüren enzim aktivitesini (lipoprotein lipaz) artırır (NIH/Endotext).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: önce sebze, ekmek 1 dilim veya yok; haftada 2 kez somon/uskumru gibi omega-3'ü yüksek balık (hamsi/sardalya değil) tercih et",
+        "Şekerli/alkollü içecek yok, işlenmiş et yok, sakatat yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 3 litre",
+        "Ek: günde 20–30 dk yürüyüş — HDL'yi yükseltmenin en etkili yollarından biri"
+      ]
+    },
+    {
+      "day": 23,
+      "focus": "Pekiştirme + hareket",
+      "why": "Kilo kaybı ve egzersiz, HDL'yi yükselten ve trigliseridi düşüren enzim aktivitesini (lipoprotein lipaz) artırır (NIH/Endotext).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: önce sebze, ekmek 1 dilim veya yok; haftada 2 kez somon/uskumru gibi omega-3'ü yüksek balık (hamsi/sardalya değil) tercih et",
+        "Şekerli/alkollü içecek yok, işlenmiş et yok, sakatat yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 3 litre",
+        "Ek: günde 20–30 dk yürüyüş — HDL'yi yükseltmenin en etkili yollarından biri"
+      ]
+    },
+    {
+      "day": 24,
+      "focus": "Pekiştirme + hareket",
+      "why": "Kilo kaybı ve egzersiz, HDL'yi yükselten ve trigliseridi düşüren enzim aktivitesini (lipoprotein lipaz) artırır (NIH/Endotext).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: önce sebze, ekmek 1 dilim veya yok; haftada 2 kez somon/uskumru gibi omega-3'ü yüksek balık (hamsi/sardalya değil) tercih et",
+        "Şekerli/alkollü içecek yok, işlenmiş et yok, sakatat yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 3 litre",
+        "Ek: günde 20–30 dk yürüyüş — HDL'yi yükseltmenin en etkili yollarından biri"
+      ]
+    },
+    {
+      "day": 25,
+      "focus": "Pekiştirme + hareket",
+      "why": "Kilo kaybı ve egzersiz, HDL'yi yükselten ve trigliseridi düşüren enzim aktivitesini (lipoprotein lipaz) artırır (NIH/Endotext).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: önce sebze, ekmek 1 dilim veya yok; haftada 2 kez somon/uskumru gibi omega-3'ü yüksek balık (hamsi/sardalya değil) tercih et",
+        "Şekerli/alkollü içecek yok, işlenmiş et yok, sakatat yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 3 litre",
+        "Ek: günde 20–30 dk yürüyüş — HDL'yi yükseltmenin en etkili yollarından biri"
+      ]
+    },
+    {
+      "day": 26,
+      "focus": "Pekiştirme + hareket",
+      "why": "Kilo kaybı ve egzersiz, HDL'yi yükselten ve trigliseridi düşüren enzim aktivitesini (lipoprotein lipaz) artırır (NIH/Endotext).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: önce sebze, ekmek 1 dilim veya yok; haftada 2 kez somon/uskumru gibi omega-3'ü yüksek balık (hamsi/sardalya değil) tercih et",
+        "Şekerli/alkollü içecek yok, işlenmiş et yok, sakatat yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 3 litre",
+        "Ek: günde 20–30 dk yürüyüş — HDL'yi yükseltmenin en etkili yollarından biri"
+      ]
+    },
+    {
+      "day": 27,
+      "focus": "Pekiştirme + hareket",
+      "why": "Kilo kaybı ve egzersiz, HDL'yi yükselten ve trigliseridi düşüren enzim aktivitesini (lipoprotein lipaz) artırır (NIH/Endotext).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: önce sebze, ekmek 1 dilim veya yok; haftada 2 kez somon/uskumru gibi omega-3'ü yüksek balık (hamsi/sardalya değil) tercih et",
+        "Şekerli/alkollü içecek yok, işlenmiş et yok, sakatat yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 3 litre",
+        "Ek: günde 20–30 dk yürüyüş — HDL'yi yükseltmenin en etkili yollarından biri"
+      ]
+    },
+    {
+      "day": 28,
+      "focus": "Pekiştirme + hareket",
+      "why": "Kilo kaybı ve egzersiz, HDL'yi yükselten ve trigliseridi düşüren enzim aktivitesini (lipoprotein lipaz) artırır (NIH/Endotext).",
+      "meals": [
+        "Kahvaltı: yok",
+        "12:00–13:00: 1 kase granola + sade yoğurt",
+        "Akşam: önce sebze, ekmek 1 dilim veya yok; haftada 2 kez somon/uskumru gibi omega-3'ü yüksek balık (hamsi/sardalya değil) tercih et",
+        "Şekerli/alkollü içecek yok, işlenmiş et yok, sakatat yok",
+        "Hunger Buster: akşam yemeğinden ~1 saat önce, 300–400 ml suyla (3 kapsül)",
+        "Su: gün boyunca en az 3 litre",
+        "Ek: günde 20–30 dk yürüyüş — HDL'yi yükseltmenin en etkili yollarından biri"
+      ]
+    },
+    {
+      "day": 29,
+      "focus": "Değerlendirme",
+      "why": "30 günün sonunda gerçek değişimi tahlille doğrula.",
+      "meals": [
+        "Aynı düzeni sürdür",
+        "Gün 30 sonunda: kilo, streak ve ihlal geçmişini dashboard'dan gözden geçir",
+        "Tahlilleri tekrarlat: özellikle Trigliserid, HDL, Ürik asit"
+      ]
+    },
+    {
+      "day": 30,
+      "focus": "Değerlendirme",
+      "why": "30 günün sonunda gerçek değişimi tahlille doğrula.",
+      "meals": [
+        "Aynı düzeni sürdür",
+        "Gün 30 sonunda: kilo, streak ve ihlal geçmişini dashboard'dan gözden geçir",
+        "Tahlilleri tekrarlat: özellikle Trigliserid, HDL, Ürik asit"
+      ]
+    }
+  ]
+}

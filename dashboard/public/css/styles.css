@@ -1,0 +1,744 @@
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --border: rgba(11, 11, 11, 0.10);
+  --ink-primary: #0b0b0b;
+  --ink-secondary: #52514e;
+  --ink-muted: #898781;
+  --grid-line: #e1e0d9;
+
+  --series-1: #2a78d6; /* weight / steps */
+  --series-2: #eb6834; /* calories */
+  --series-3: #1baf7a; /* exercise */
+
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+
+  --radius-card: 10px;
+  --radius-control: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --border: rgba(255, 255, 255, 0.10);
+    --ink-primary: #ffffff;
+    --ink-secondary: #c3c2b7;
+    --ink-muted: #898781;
+    --grid-line: #2c2c2a;
+
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d;
+  --surface: #1a1a19;
+  --border: rgba(255, 255, 255, 0.10);
+  --ink-primary: #ffffff;
+  --ink-secondary: #c3c2b7;
+  --ink-muted: #898781;
+  --grid-line: #2c2c2a;
+
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Login screen ---------- */
+
+#login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 32px;
+}
+
+.login-card h1 {
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  margin: 0 0 4px;
+}
+
+.login-card p.sub {
+  color: var(--ink-secondary);
+  font-size: 13px;
+  margin: 0 0 24px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-bottom: 4px;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--ink-primary);
+  font-size: 14px;
+}
+
+.field input:focus-visible,
+button:focus-visible,
+.day-cell:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
+}
+
+button.primary {
+  width: 100%;
+  padding: 11px;
+  background: var(--ink-primary);
+  color: var(--page);
+  border: none;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.primary:hover {
+  opacity: 0.9;
+}
+
+#login-error {
+  color: var(--status-critical);
+  font-size: 13px;
+  margin-top: 12px;
+  min-height: 1em;
+}
+
+/* ---------- App shell ---------- */
+
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.app-header button.link {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------- Status bar (signature element) ---------- */
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  transition: background 0.2s ease;
+}
+
+.status-bar[data-state="locked"] {
+  background: color-mix(in srgb, var(--status-critical) 14%, var(--surface));
+  border-color: color-mix(in srgb, var(--status-critical) 40%, var(--border));
+}
+
+.status-bar[data-state="unlocked"] {
+  background: color-mix(in srgb, var(--status-good) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--status-good) 35%, var(--border));
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-bar[data-state="locked"] .status-dot {
+  background: var(--status-critical);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-critical) 20%, transparent);
+}
+
+.status-bar[data-state="unlocked"] .status-dot {
+  background: var(--status-good);
+}
+
+.status-label {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.status-meta {
+  color: var(--ink-secondary);
+  font-size: 13px;
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+}
+
+.status-meta strong {
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Grid & panels ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+.grid.two-col {
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 900px) {
+  .grid,
+  .grid.two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.panel h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+
+.panel .empty-state {
+  color: var(--ink-muted);
+  font-size: 13px;
+  padding: 12px 0;
+}
+
+/* ---------- Hero: today's diet plan ---------- */
+
+.panel-hero {
+  border-color: color-mix(in srgb, var(--series-1) 30%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--series-1) 6%, var(--surface)), var(--surface) 60%);
+}
+
+.diet-today-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.diet-today-daynum {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.diet-today-focus {
+  font-size: 14px;
+  color: var(--series-1);
+  font-weight: 600;
+}
+
+.diet-today-why {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: 0 0 16px;
+  max-width: 60ch;
+}
+
+.diet-notes-toggle {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--grid-line);
+}
+
+.diet-notes-toggle summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  list-style: none;
+}
+
+.diet-notes-toggle summary::-webkit-details-marker {
+  display: none;
+}
+
+.diet-notes-toggle .diet-notes {
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+}
+
+#diet-history-container {
+  margin-bottom: 16px;
+}
+
+.diet-history {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 14px 20px;
+}
+
+.diet-history summary {
+  cursor: pointer;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  list-style: none;
+}
+
+.diet-history summary::-webkit-details-marker {
+  display: none;
+}
+
+.diet-history .diet-day {
+  margin-top: 4px;
+}
+
+.diet-history .diet-day:first-of-type {
+  margin-top: 12px;
+}
+
+/* ---------- Stat tiles ---------- */
+
+.stat-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-tile {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.stat-tile:last-child {
+  border-bottom: none;
+}
+
+.stat-tile .label {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.stat-tile .value {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile .unit {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-left: 4px;
+  font-weight: 400;
+}
+
+.stat-tile .swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+
+/* ---------- Table ---------- */
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.data-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  font-weight: 600;
+  padding: 0 8px 8px 0;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+table.data-table td {
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--grid-line);
+  vertical-align: middle;
+}
+
+table.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.badge.status-critical {
+  color: var(--status-critical);
+  background: color-mix(in srgb, var(--status-critical) 14%, transparent);
+}
+.badge.status-critical::before {
+  background: var(--status-critical);
+}
+
+.badge.status-warning {
+  color: color-mix(in srgb, var(--status-warning) 70%, black);
+  background: color-mix(in srgb, var(--status-warning) 20%, transparent);
+}
+.badge.status-warning::before {
+  background: var(--status-warning);
+}
+
+.badge.status-good {
+  color: var(--status-good);
+  background: color-mix(in srgb, var(--status-good) 14%, transparent);
+}
+.badge.status-good::before {
+  background: var(--status-good);
+}
+
+.badge.status-muted {
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--ink-muted) 14%, transparent);
+}
+.badge.status-muted::before {
+  background: var(--ink-muted);
+}
+
+button.text-action {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+button.text-action:hover {
+  color: var(--ink-primary);
+}
+
+/* ---------- Risk panel gauges ---------- */
+
+.risk-item {
+  margin-bottom: 16px;
+}
+
+.risk-item:last-child {
+  margin-bottom: 0;
+}
+
+.risk-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.risk-item-head .name {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.risk-item-head .reading {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.risk-bar-track {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--grid-line);
+  overflow: visible;
+}
+
+.risk-bar-range {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: color-mix(in srgb, var(--status-good) 30%, transparent);
+  border-radius: 4px;
+}
+
+.risk-bar-marker {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.risk-item-ref {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.lab-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--grid-line);
+}
+
+.lab-form .field {
+  margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .lab-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Hunger Buster grid ---------- */
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+}
+
+@media (max-width: 560px) {
+  .day-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--grid-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+}
+
+.day-cell[data-taken="true"] {
+  background: color-mix(in srgb, var(--series-3) 55%, var(--surface));
+  color: var(--ink-primary);
+}
+
+.day-cell[data-taken="false"] {
+  background: var(--grid-line);
+}
+
+.day-cell[data-empty="true"] {
+  background: transparent;
+}
+
+.legend-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.legend-row .swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+
+/* ---------- Diet plan ---------- */
+
+.diet-notes {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--grid-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.diet-notes li {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  padding-left: 14px;
+  position: relative;
+}
+
+.diet-notes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--series-1);
+}
+
+.diet-day {
+  border-bottom: 1px solid var(--grid-line);
+  font-size: 13px;
+}
+
+.diet-day:last-child {
+  border-bottom: none;
+}
+
+.diet-day summary {
+  padding: 10px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+
+.diet-day summary::-webkit-details-marker {
+  display: none;
+}
+
+.diet-day summary::before {
+  content: "▸";
+  color: var(--ink-muted);
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+
+.diet-day[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.diet-day .day-num {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.diet-day .day-focus {
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.diet-meals {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.diet-meals li {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+/* ---------- Chart canvas ---------- */
+
+.chart-wrap {
+  position: relative;
+  height: 260px;
+}
