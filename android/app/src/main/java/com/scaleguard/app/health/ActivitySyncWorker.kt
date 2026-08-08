@@ -1,13 +1,19 @@
+// android/app/src/main/java/com/scaleguard/app/health/ActivitySyncWorker.kt
 package com.scaleguard.app.health
 
 import android.content.Context
 import android.util.Log
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.HealthConnectFeatures
+import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.BloodPressureRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
+import androidx.health.connect.client.records.HeartRateRecord
+import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.request.AggregateRequest
+import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -40,8 +46,8 @@ class ActivitySyncWorker(
 
         val client = HealthConnectClient.getOrCreate(applicationContext)
         val granted = client.permissionController.getGrantedPermissions()
-        if (!granted.containsAll(HealthConnectPermissions.REQUIRED)) {
-            Log.i(TAG, "Health Connect permissions not granted yet, skipping sync")
+        if (!granted.containsAll(HealthConnectPermissions.CORE_ACTIVITY)) {
+            Log.i(TAG, "Core Health Connect permissions not granted yet, skipping sync")
             return Result.success()
         }
 
@@ -55,43 +61,65 @@ class ActivitySyncWorker(
 
         val dateStr = IstanbulDayRange.todayDateString()
         val (start, end) = IstanbulDayRange.dayRange(dateStr)
+        val filter = TimeRangeFilter.between(start, end)
 
-        val snapshot: ActivitySnapshot
+        val heartRatePermission = HealthPermission.getReadPermission(HeartRateRecord::class)
+        val sleepPermission = HealthPermission.getReadPermission(SleepSessionRecord::class)
+        val bloodPressurePermission = HealthPermission.getReadPermission(BloodPressureRecord::class)
+
         try {
-            val aggregate = client.aggregate(
-                AggregateRequest(
-                    metrics = setOf(
-                        StepsRecord.COUNT_TOTAL,
-                        ExerciseSessionRecord.EXERCISE_DURATION_TOTAL,
-                        TotalCaloriesBurnedRecord.ENERGY_TOTAL
-                    ),
-                    timeRangeFilter = TimeRangeFilter.between(start, end)
-                )
+            val metrics = mutableSetOf(
+                StepsRecord.COUNT_TOTAL,
+                ExerciseSessionRecord.EXERCISE_DURATION_TOTAL,
+                TotalCaloriesBurnedRecord.ENERGY_TOTAL
             )
+            if (granted.contains(heartRatePermission)) metrics.add(HeartRateRecord.BPM_AVG)
+            if (granted.contains(sleepPermission)) metrics.add(SleepSessionRecord.SLEEP_DURATION_TOTAL)
 
-            snapshot = ActivitySnapshot(
+            val aggregate = client.aggregate(AggregateRequest(metrics = metrics, timeRangeFilter = filter))
+
+            val snapshot = ActivitySnapshot(
                 steps = aggregate[StepsRecord.COUNT_TOTAL] ?: 0L,
                 exerciseMinutes = aggregate[ExerciseSessionRecord.EXERCISE_DURATION_TOTAL]?.toMinutes() ?: 0L,
                 calories = aggregate[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories?.toLong() ?: 0L
             )
+
+            var bpSystolic: Double? = null
+            var bpDiastolic: Double? = null
+            if (granted.contains(bloodPressurePermission)) {
+                val bpRecords = client.readRecords(
+                    ReadRecordsRequest(BloodPressureRecord::class, timeRangeFilter = filter)
+                ).records
+                val latest = bpRecords.maxByOrNull { it.time }
+                bpSystolic = latest?.systolic?.inMillimetersOfMercury
+                bpDiastolic = latest?.diastolic?.inMillimetersOfMercury
+            }
+
+            val vitals = VitalsSnapshot(
+                avgHeartRate = if (granted.contains(heartRatePermission)) aggregate[HeartRateRecord.BPM_AVG]?.let { it.toLong() } else null,
+                sleepMinutes = if (granted.contains(sleepPermission)) aggregate[SleepSessionRecord.SLEEP_DURATION_TOTAL]?.toMinutes() else null,
+                bloodPressureSystolic = bpSystolic,
+                bloodPressureDiastolic = bpDiastolic
+            )
+
+            signInThenWrite(dateStr, snapshot, vitals)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to aggregate Health Connect data, skipping sync", e)
+            Log.e(TAG, "Failed to read Health Connect data for $dateStr", e)
             return Result.success()
         }
 
-        signInThenWrite(dateStr, snapshot)
         return Result.success()
     }
 
-    private suspend fun signInThenWrite(dateStr: String, snapshot: ActivitySnapshot) =
+    private suspend fun signInThenWrite(dateStr: String, snapshot: ActivitySnapshot, vitals: VitalsSnapshot) =
         suspendCancellableCoroutine<Unit> { cont ->
             AuthGateway.ensureSignedIn(
                 auth = FirebaseAuth.getInstance(),
                 onSuccess = {
                     ActivityWriter(FirebaseFirestore.getInstance())
-                        .recordActivity(dateStr, snapshot, System.currentTimeMillis())
+                        .recordActivity(dateStr, snapshot, vitals, System.currentTimeMillis())
                     if (cont.isActive) cont.resume(Unit)
                 },
                 onFailure = { e ->
