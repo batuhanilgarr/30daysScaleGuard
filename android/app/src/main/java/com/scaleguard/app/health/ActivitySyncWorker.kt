@@ -23,6 +23,7 @@ import com.scaleguard.app.firestore.ActivityWriter
 import com.scaleguard.app.time.IstanbulDayRange
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 class ActivitySyncWorker(
@@ -73,6 +74,8 @@ class ActivitySyncWorker(
                 exerciseMinutes = aggregate[ExerciseSessionRecord.EXERCISE_DURATION_TOTAL]?.toMinutes() ?: 0L,
                 calories = aggregate[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories?.toLong() ?: 0L
             )
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to aggregate Health Connect data, skipping sync", e)
             return Result.success()
