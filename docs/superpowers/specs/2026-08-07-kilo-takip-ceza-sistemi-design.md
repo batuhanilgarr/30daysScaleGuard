@@ -3,6 +3,24 @@
 **Tarih:** 2026-08-07
 **Durum:** Onaylandı (kullanıcı onayı alındı), spec inceleme bekleniyor
 
+## Mimari Güncelleme (2026-08-08)
+
+Firebase Cloud Functions (2. nesil) kullanmak için Blaze plana yükseltme gerekiyor, ve
+Türkiye'deki Google Cloud faturalama hesapları için zorunlu, iadeli 1500 TL ön ödeme
+isteniyor. Kullanıcı bunu ödemek istemedi. Bu nedenle **Cloud Functions kaldırıldı**;
+`functions/` altındaki TypeScript mantığı (kilit/ceza kararları) artık **Android
+uygulamasının içinde, Kotlin'e taşınarak** çalışıyor:
+
+- `applyYemeksepetiPenalty` → Android'de `com.scaleguard.app.lock.PenaltyLogic`, doğrudan
+  `YemeksepetiNotificationListenerService` içinden çağrılıyor (Firestore trigger'ı yok,
+  sipariş tespit edilir edilmez ceza anında client-side uygulanıyor)
+- `checkAndLockIfMissing` (akşam kilit kontrolü) ve `clearLockOnWeightLog` (kilo girince
+  kilit açma) henüz Android'e taşınmadı — bunlar Wear OS planına bağlı, o plan sırasında
+  taşınacak
+- Firestore hâlâ tek veri deposu olarak kullanılıyor (Spark/ücretsiz plan yeterli),
+  `functions/` klasörü kod referansı olarak repoda kalıyor ama deploy edilmeyecek
+- `firestore.rules` değişmedi (`allow read, write: if request.auth != null`)
+
 ## Amaç
 
 Kullanıcı (Samsung S23 + Galaxy Watch 7 sahibi) 30 gün boyunca kilo vermek istiyor ve
