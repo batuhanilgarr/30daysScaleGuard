@@ -27,15 +27,13 @@ class YemeksepetiNotificationListenerService : NotificationListenerService() {
         }
 
         val rawText = "${title.orEmpty()} ${text.orEmpty()}".trim()
-        val detectedAt = System.currentTimeMillis()
-        recordEventWhenAuthenticated(rawText, detectedAt)
+        recordEventWhenAuthenticated(rawText, detectedAt = sbn.postTime, eventId = sbn.key)
     }
 
-    private fun recordEventWhenAuthenticated(rawText: String, detectedAt: Long) {
+    private fun recordEventWhenAuthenticated(rawText: String, detectedAt: Long, eventId: String) {
         AuthGateway.ensureSignedIn(
             auth = FirebaseAuth.getInstance(),
             onSuccess = {
-                val eventId = detectedAt.toString()
                 writer.recordYemeksepetiEvent(rawText, detectedAt)
                 PenaltyLogic.applyYemeksepetiPenalty(
                     firestore = FirebaseFirestore.getInstance(),

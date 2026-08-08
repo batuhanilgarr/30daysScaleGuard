@@ -27,7 +27,7 @@
 
         <receiver
             android:name=".debug.DebugTestEventReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.scaleguard.app.DEBUG_TEST_EVENT" />
             </intent-filter>
