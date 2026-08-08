@@ -18,11 +18,11 @@ object HealthConnectPermissions {
     )
 
     // Each checked independently in ActivitySyncWorker — missing one just omits that field.
-    val VITALS: Set<String> = setOf(
-        HealthPermission.getReadPermission(HeartRateRecord::class),
-        HealthPermission.getReadPermission(SleepSessionRecord::class),
-        HealthPermission.getReadPermission(BloodPressureRecord::class)
-    )
+    val HEART_RATE: String = HealthPermission.getReadPermission(HeartRateRecord::class)
+    val SLEEP: String = HealthPermission.getReadPermission(SleepSessionRecord::class)
+    val BLOOD_PRESSURE: String = HealthPermission.getReadPermission(BloodPressureRecord::class)
+
+    val VITALS: Set<String> = setOf(HEART_RATE, SLEEP, BLOOD_PRESSURE)
 
     // Requested together in one consent screen; a partial grant is fine — see CORE_ACTIVITY/VITALS split above.
     val REQUIRED: Set<String> = CORE_ACTIVITY + VITALS

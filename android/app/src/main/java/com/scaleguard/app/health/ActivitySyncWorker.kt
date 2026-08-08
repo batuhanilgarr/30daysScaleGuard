@@ -1,11 +1,10 @@
-// android/app/src/main/java/com/scaleguard/app/health/ActivitySyncWorker.kt
 package com.scaleguard.app.health
 
 import android.content.Context
 import android.util.Log
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.HealthConnectFeatures
-import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.aggregate.AggregationResult
 import androidx.health.connect.client.records.BloodPressureRecord
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
@@ -63,18 +62,17 @@ class ActivitySyncWorker(
         val (start, end) = IstanbulDayRange.dayRange(dateStr)
         val filter = TimeRangeFilter.between(start, end)
 
-        val heartRatePermission = HealthPermission.getReadPermission(HeartRateRecord::class)
-        val sleepPermission = HealthPermission.getReadPermission(SleepSessionRecord::class)
-        val bloodPressurePermission = HealthPermission.getReadPermission(BloodPressureRecord::class)
-
         try {
+            val hasHeartRate = granted.contains(HealthConnectPermissions.HEART_RATE)
+            val hasSleep = granted.contains(HealthConnectPermissions.SLEEP)
+
             val metrics = mutableSetOf(
                 StepsRecord.COUNT_TOTAL,
                 ExerciseSessionRecord.EXERCISE_DURATION_TOTAL,
                 TotalCaloriesBurnedRecord.ENERGY_TOTAL
             )
-            if (granted.contains(heartRatePermission)) metrics.add(HeartRateRecord.BPM_AVG)
-            if (granted.contains(sleepPermission)) metrics.add(SleepSessionRecord.SLEEP_DURATION_TOTAL)
+            if (hasHeartRate) metrics.add(HeartRateRecord.BPM_AVG)
+            if (hasSleep) metrics.add(SleepSessionRecord.SLEEP_DURATION_TOTAL)
 
             val aggregate = client.aggregate(AggregateRequest(metrics = metrics, timeRangeFilter = filter))
 
@@ -84,23 +82,7 @@ class ActivitySyncWorker(
                 calories = aggregate[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories?.toLong() ?: 0L
             )
 
-            var bpSystolic: Double? = null
-            var bpDiastolic: Double? = null
-            if (granted.contains(bloodPressurePermission)) {
-                val bpRecords = client.readRecords(
-                    ReadRecordsRequest(BloodPressureRecord::class, timeRangeFilter = filter)
-                ).records
-                val latest = bpRecords.maxByOrNull { it.time }
-                bpSystolic = latest?.systolic?.inMillimetersOfMercury
-                bpDiastolic = latest?.diastolic?.inMillimetersOfMercury
-            }
-
-            val vitals = VitalsSnapshot(
-                avgHeartRate = if (granted.contains(heartRatePermission)) aggregate[HeartRateRecord.BPM_AVG]?.let { it.toLong() } else null,
-                sleepMinutes = if (granted.contains(sleepPermission)) aggregate[SleepSessionRecord.SLEEP_DURATION_TOTAL]?.toMinutes() else null,
-                bloodPressureSystolic = bpSystolic,
-                bloodPressureDiastolic = bpDiastolic
-            )
+            val vitals = readVitals(client, granted, filter, aggregate, hasHeartRate, hasSleep)
 
             signInThenWrite(dateStr, snapshot, vitals)
         } catch (e: CancellationException) {
@@ -111,6 +93,36 @@ class ActivitySyncWorker(
         }
 
         return Result.success()
+    }
+
+    private suspend fun readVitals(
+        client: HealthConnectClient,
+        granted: Set<String>,
+        filter: TimeRangeFilter,
+        aggregate: AggregationResult,
+        hasHeartRate: Boolean,
+        hasSleep: Boolean
+    ): VitalsSnapshot {
+        val hasBloodPressure = granted.contains(HealthConnectPermissions.BLOOD_PRESSURE)
+
+        var bpSystolic: Double? = null
+        var bpDiastolic: Double? = null
+        if (hasBloodPressure) {
+            val bpRecords = client.readRecords(
+                ReadRecordsRequest(BloodPressureRecord::class, timeRangeFilter = filter)
+            ).records
+            // Ties broken by list order — acceptable given expected low blood-pressure record volume per day.
+            val latest = bpRecords.maxByOrNull { it.time }
+            bpSystolic = latest?.systolic?.inMillimetersOfMercury
+            bpDiastolic = latest?.diastolic?.inMillimetersOfMercury
+        }
+
+        return VitalsSnapshot(
+            avgHeartRate = if (hasHeartRate) aggregate[HeartRateRecord.BPM_AVG]?.let { it.toLong() } else null,
+            sleepMinutes = if (hasSleep) aggregate[SleepSessionRecord.SLEEP_DURATION_TOTAL]?.toMinutes() else null,
+            bloodPressureSystolic = bpSystolic,
+            bloodPressureDiastolic = bpDiastolic
+        )
     }
 
     private suspend fun signInThenWrite(dateStr: String, snapshot: ActivitySnapshot, vitals: VitalsSnapshot) =
