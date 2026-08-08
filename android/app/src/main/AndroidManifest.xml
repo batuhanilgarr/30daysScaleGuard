@@ -59,5 +59,13 @@
                 <action android:name="com.scaleguard.app.DEBUG_TEST_EVENT" />
             </intent-filter>
         </receiver>
+
+        <receiver
+            android:name=".debug.DebugSyncActivityReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.scaleguard.app.DEBUG_SYNC_ACTIVITY" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>
