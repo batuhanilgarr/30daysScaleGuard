@@ -3,6 +3,7 @@ package com.scaleguard.app.health
 import android.content.Context
 import android.util.Log
 import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.HealthConnectFeatures
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
@@ -43,25 +44,39 @@ class ActivitySyncWorker(
             return Result.success()
         }
 
+        val backgroundReadStatus = client.features.getFeatureStatus(
+            HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_IN_BACKGROUND
+        )
+        if (backgroundReadStatus != HealthConnectFeatures.FEATURE_STATUS_AVAILABLE) {
+            Log.i(TAG, "Background health data read not available on this device (status=$backgroundReadStatus), skipping sync")
+            return Result.success()
+        }
+
         val dateStr = IstanbulDayRange.todayDateString()
         val (start, end) = IstanbulDayRange.dayRange(dateStr)
 
-        val aggregate = client.aggregate(
-            AggregateRequest(
-                metrics = setOf(
-                    StepsRecord.COUNT_TOTAL,
-                    ExerciseSessionRecord.EXERCISE_DURATION_TOTAL,
-                    TotalCaloriesBurnedRecord.ENERGY_TOTAL
-                ),
-                timeRangeFilter = TimeRangeFilter.between(start, end)
+        val snapshot: ActivitySnapshot
+        try {
+            val aggregate = client.aggregate(
+                AggregateRequest(
+                    metrics = setOf(
+                        StepsRecord.COUNT_TOTAL,
+                        ExerciseSessionRecord.EXERCISE_DURATION_TOTAL,
+                        TotalCaloriesBurnedRecord.ENERGY_TOTAL
+                    ),
+                    timeRangeFilter = TimeRangeFilter.between(start, end)
+                )
             )
-        )
 
-        val snapshot = ActivitySnapshot(
-            steps = aggregate[StepsRecord.COUNT_TOTAL] ?: 0L,
-            exerciseMinutes = aggregate[ExerciseSessionRecord.EXERCISE_DURATION_TOTAL]?.toMinutes() ?: 0L,
-            calories = aggregate[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories?.toLong() ?: 0L
-        )
+            snapshot = ActivitySnapshot(
+                steps = aggregate[StepsRecord.COUNT_TOTAL] ?: 0L,
+                exerciseMinutes = aggregate[ExerciseSessionRecord.EXERCISE_DURATION_TOTAL]?.toMinutes() ?: 0L,
+                calories = aggregate[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.inKilocalories?.toLong() ?: 0L
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to aggregate Health Connect data, skipping sync", e)
+            return Result.success()
+        }
 
         signInThenWrite(dateStr, snapshot)
         return Result.success()
