@@ -8,8 +8,19 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.health.connect.client.PermissionController
+import com.scaleguard.app.health.ActivitySyncWorker
+import com.scaleguard.app.health.HealthConnectPermissions
 
 class MainActivity : AppCompatActivity() {
+
+    private val requestHealthConnectPermissions =
+        registerForActivityResult(PermissionController.createRequestPermissionResultContract()) { granted ->
+            if (granted.containsAll(HealthConnectPermissions.REQUIRED)) {
+                ActivitySyncWorker.runOnce(applicationContext)
+            }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -19,6 +30,12 @@ class MainActivity : AppCompatActivity() {
             text = "Bildirim İzni Ayarlarını Aç"
             setOnClickListener {
                 startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            }
+        })
+        layout.addView(Button(this).apply {
+            text = "Health Connect İzinlerini İste"
+            setOnClickListener {
+                requestHealthConnectPermissions.launch(HealthConnectPermissions.REQUIRED)
             }
         })
         setContentView(layout)
