@@ -31,10 +31,12 @@ class PenaltyLogicTest {
         whenever(transaction.get(violationRef)).thenReturn(violationSnapshot)
         whenever(violationSnapshot.exists()).thenReturn(false)
 
+        val transactionTask = mock<Task<Unit>>()
+        whenever(transactionTask.addOnFailureListener(any())).thenReturn(transactionTask)
         whenever(firestore.runTransaction(any<Transaction.Function<Unit>>())).thenAnswer { invocation ->
             val function = invocation.getArgument<Transaction.Function<Unit>>(0)
             function.apply(transaction)
-            mock<Task<Unit>>()
+            transactionTask
         }
 
         PenaltyLogic.applyYemeksepetiPenalty(firestore, "2026-08-08", "event-1")
@@ -66,10 +68,12 @@ class PenaltyLogicTest {
         whenever(transaction.get(violationRef)).thenReturn(violationSnapshot)
         whenever(violationSnapshot.exists()).thenReturn(true)
 
+        val transactionTask = mock<Task<Unit>>()
+        whenever(transactionTask.addOnFailureListener(any())).thenReturn(transactionTask)
         whenever(firestore.runTransaction(any<Transaction.Function<Unit>>())).thenAnswer { invocation ->
             val function = invocation.getArgument<Transaction.Function<Unit>>(0)
             function.apply(transaction)
-            mock<Task<Unit>>()
+            transactionTask
         }
 
         PenaltyLogic.applyYemeksepetiPenalty(firestore, "2026-08-08", "event-1")

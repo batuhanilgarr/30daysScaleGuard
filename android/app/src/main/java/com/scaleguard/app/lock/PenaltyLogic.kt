@@ -1,9 +1,13 @@
 package com.scaleguard.app.lock
 
+import android.util.Log
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 
 object PenaltyLogic {
+
+    private const val TAG = "PenaltyLogic"
+
     fun applyYemeksepetiPenalty(firestore: FirebaseFirestore, dateStr: String, eventId: String) {
         val violationRef = firestore.collection("violations").document(eventId)
         val stateRef = firestore.document("state/current")
@@ -32,6 +36,8 @@ object PenaltyLogic {
                 SetOptions.merge()
             )
             null
+        }.addOnFailureListener { e ->
+            Log.e(TAG, "Failed to apply Yemeksepeti penalty for event $eventId", e)
         }
     }
 }
