@@ -63,7 +63,7 @@
 
         <receiver
             android:name=".debug.DebugSyncActivityReceiver"
-            android:exported="false">
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.scaleguard.app.DEBUG_SYNC_ACTIVITY" />
             </intent-filter>
