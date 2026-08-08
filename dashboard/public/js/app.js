@@ -142,20 +142,44 @@ function renderActivityTiles() {
     container.innerHTML = '<div class="empty-state">Bugün için veri yok</div>';
     return;
   }
-  container.innerHTML = `
-    <div class="stat-tile">
+  const tiles = [
+    `<div class="stat-tile">
       <span class="label"><span class="swatch" style="background: var(--series-1)"></span>Adım</span>
       <span class="value">${today.steps ?? 0}</span>
-    </div>
-    <div class="stat-tile">
+    </div>`,
+    `<div class="stat-tile">
       <span class="label"><span class="swatch" style="background: var(--series-3)"></span>Egzersiz</span>
       <span class="value">${today.exerciseMinutes ?? 0}<span class="unit">dk</span></span>
-    </div>
-    <div class="stat-tile">
+    </div>`,
+    `<div class="stat-tile">
       <span class="label"><span class="swatch" style="background: var(--series-2)"></span>Kalori</span>
       <span class="value">${today.calories ?? 0}<span class="unit">kcal</span></span>
-    </div>
-  `;
+    </div>`,
+  ];
+  if (today.avgHeartRate != null) {
+    tiles.push(`
+      <div class="stat-tile">
+        <span class="label">Nabız</span>
+        <span class="value">${today.avgHeartRate}<span class="unit">bpm</span></span>
+      </div>`);
+  }
+  if (today.sleepMinutes != null) {
+    const hours = Math.floor(today.sleepMinutes / 60);
+    const mins = today.sleepMinutes % 60;
+    tiles.push(`
+      <div class="stat-tile">
+        <span class="label">Uyku</span>
+        <span class="value">${hours}<span class="unit">sa</span> ${mins}<span class="unit">dk</span></span>
+      </div>`);
+  }
+  if (today.bloodPressureSystolic != null && today.bloodPressureDiastolic != null) {
+    tiles.push(`
+      <div class="stat-tile">
+        <span class="label">Tansiyon</span>
+        <span class="value">${Math.round(today.bloodPressureSystolic)}/${Math.round(today.bloodPressureDiastolic)}<span class="unit">mmHg</span></span>
+      </div>`);
+  }
+  container.innerHTML = tiles.join("");
 }
 
 // ---------- Violations ----------
